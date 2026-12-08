@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Caesar Cipher Decryption</title>
+    <title>Weihnachts-Rätsel</title>
     <style>
         body {
             font-family: 'Arial', sans-serif;
-            background: url('../images/christmas.jpg') center center fixed;
+            background: url("{{ url_for('static', filename='christmas.jpg') }}") center center fixed;
             background-size: cover;
             margin: 0;
             padding: 0;
@@ -23,7 +23,7 @@
             border-radius: 10px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
             text-align: center;
-            color: rgba(255, 255, 255, 1);; /* Default text color white */
+            color: rgba(255, 255, 255, 1); /* Default text color white */
         }
 
         h1 {
@@ -60,6 +60,10 @@
 
         p, label {
             font-size: 20px;
+        }
+
+        .error {
+            color: #ff8080;
         }
 
         img{
