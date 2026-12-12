@@ -17,7 +17,7 @@ On Christmas day, your recipient can use the web app to decrypt the message, unv
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/Himmelsw4nderer/christmas-cipher-gift.git
+   git clone https://github.com/nookware/christmas-cipher-gift.git
    cd christmas-cipher-gift
    ```
 
@@ -47,18 +47,26 @@ On Christmas day, your recipient can use the web app to decrypt the message, unv
    Replace <YOUR_LOCAL_IP> with your local machine's IP address.
 
    ```bash
-   docker run -e IP=<YOUR_LOCAL_IP> -p 5000:5000 christmas-cipher
+   docker run -e BASE_URL=http://<YOUR_LOCAL_IP>:5000 -p 5000:5000 christmas-cipher
    ```
 
 ## Environment Variables
 
-- IP: The IP address to be used in the generated URL.
+- `BASE_URL`: Public URL used in the generated links and QR codes, e.g. `https://xmas.example.org`.
+- `IP` (legacy): Used as `http://<IP>:5000` if `BASE_URL` is not set.
+- Without either, the URL of the current request is used.
+- `FLASK_DEBUG=1`: Enables debug mode when running `python app.py`.
+
+## Key
+
+The key consists of letters only (case does not matter). Each letter shifts the
+text by its position in the alphabet (`a` = 0, `b` = 1, …), cycling through the key.
 
 ## Credits
 
 - Application developed by Nils Baxheinrich
 - Image source: [Karosieben on Pixabay](https://pixabay.com/de/photos/weihnachten-geschenk-dekoration-1786558/).
 
-License
+## License
 
 This project is licensed under the MIT License - see the LICENSE file for details.

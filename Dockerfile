@@ -1,11 +1,16 @@
-FROM python:3.8-slim
+FROM python:3.13-slim
 
 WORKDIR /app
-COPY . /app
+COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
-RUN pip install --no-cache-dir gunicorn==20.1.0
+COPY app.py .
+COPY templates templates
+COPY images images
+
+RUN useradd --create-home app
+USER app
+
 EXPOSE 5000
 
-ENV IP 127.0.0.1
-
-CMD ["gunicorn", "--bind", "0.0.0.0:5000", "--env", "IP=$IP", "app:app"]
+# Optional: BASE_URL=https://xmas.example.org (or the legacy IP=<address>)
+CMD ["gunicorn", "--bind", "0.0.0.0:5000", "app:app"]
